@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Teckenspråk Kamera</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        video {
+            border: 3px solid #00ffcc;
+            border-radius: 10px;
+            margin-top: 20px;
+            width: 640px;
+            height: 480px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📷 Kamera – Teckenspråk App</h1>
+    <p>Tryck "Tillåt kamera" när webbläsaren frågar.</p>
+
+    <video id="video" autoplay playsinline></video>
+
+    <script>
+        const video = document.getElementById("video");
+
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: false
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Kunde inte starta kameran: " + err);
+                console.error(err);
+            }
+        }
+
+        startCamera();
+    </script>
+
+</body>
+</html>
